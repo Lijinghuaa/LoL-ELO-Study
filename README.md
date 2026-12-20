@@ -14,13 +14,20 @@ python verify_public.py
 
 公开的 [moments.csv](moments.csv) 每一行汇总一个分档的一项指标，没有逐局内容。脚本复算 72 行双方均值、差值和近似 95% 区间，核对 65,892 局、119,959 对及 10 种连胜长度的胜率。连胜部分从表内胜场和场数核算比例。详见 [公开范围](RELEASE.md)。
 
-**公开汇总能检验算术和统计汇总，不能独立验证样本筛选或原始战绩。** 为保护玩家隐私，未公开能跨局关联的玩家明细。原始数据的再分发权限也未确认。
+## 用 168,536 场逐局明细完整复算
 
-## 完整分析流程（需要另备逐局输入）
+[下载项目和数据 ZIP](https://github.com/Lijinghuaa/LoL-ELO-Study/archive/refs/heads/main.zip) 后解压，进入含 run.py 的目录。全部 gzip 文件保留压缩状态即可，脚本会直接读取。无需游戏客户端。
 
-如另有符合[数据字典](METHODS.md)的同一批输入，放到 data/ 下。复现环境为 Python 3.10、NumPy 2.2.6。下列脚本会从头计算并与本研究快照对照。不同样本需要调整快照相关的断言与案例筛选。
+|输入|用途|
+|---|---|
+|[games-00 至 games-11](data/)|逐场十人记录，含分路、英雄、KDA 原始计数、金币、伤害和胜负|
+|[history.jsonl.gz](data/history.jsonl.gz)|重建观察账号的比赛列表|
+|[rank.jsonl.gz](data/rank.jsonl.gz)|核对段位、场数及定位状态|
+
+详见[字段字典和筛选方法](METHODS.md)。表中使用包内编号和事件顺序号，仍可进行跨局关联，请勿反查玩家身份。复现环境为 Python 3.10、NumPy 2.2.6。完整复算请运行以下命令。
 
 ~~~sh
+python run.py --check-files
 python -m pip install -r requirements.txt
 python run.py
 python src/moments.py

@@ -12,7 +12,7 @@ Gzip 压缩的 UTF-8 JSON Lines，每行一个对象。使用 gzip.open(path, 'r
 
 - rank.jsonl.gz：1,002 个查询对象。player 为包内玩家号，tier 查询大段位，n 为查询时胜负合计，left 定位剩余，ok 资格标记，共 969 个通过。缺失值不当作通过。
 - history.jsonl.gz：单次可见列表。player、去重比赛数 distinct、保存成功的比赛编号列表 ids。只把 ok 且 distinct 等于列表长度的记录用作观察者索引。某人出现在别人的列表里，不代表那局就属于他被查询到的历史。
-- games.jsonl.gz：168,536 个不重复 game。time、end 分别为开局和估算结束在全样本合并事件序列中的顺序号。结束由原开局加 duration 秒计算。相等时不视为已结束。两个序号相减不代表经过时长。version 只保留主、次版本。players 内每人含 id、team（100 或 200）、pos（TOP、JUNGLE、MIDDLE、BOTTOM、UTILITY，另有 AFK）、champ 英雄编号、win、k/d/a 击杀/死亡/助攻、gold 总获得金币、damage 对英雄伤害、early 提前投降标记。历史时间、账号和比赛标识均经转换。玩家编号和比赛编号分属不同编号空间，均从 1 开始。编号保留原随机化代号的排序，以便重现同局去重，不代表实力或时间。
+- games-00.jsonl.gz 至 games-11.jsonl.gz（按编号依次读取）：168,536 个不重复 game。time、end 分别为开局和估算结束在全样本合并事件序列中的顺序号。结束由原开局加 duration 秒计算。相等时不视为已结束。两个序号相减不代表经过时长。version 只保留主、次版本。players 内每人含 id、team（100 或 200）、pos（TOP、JUNGLE、MIDDLE、BOTTOM、UTILITY，另有 AFK）、champ 英雄编号、win、k/d/a 击杀/死亡/助攻、gold 总获得金币、damage 对英雄伤害、early 提前投降标记。历史时间、账号和比赛标识均经转换。玩家编号和比赛编号分属不同编号空间，均从 1 开始。编号保留原随机化代号的排序，以便重现同局去重，不代表实力或时间。
 
 ## 3. 清洗与评分
 

@@ -9,6 +9,10 @@ out.mkdir(exist_ok=True)
 
 
 def read(n):
-    with gzip.open(ROOT / "data" / (n + ".jsonl.gz"), "rt", encoding="utf8") as f:
-        for l in f:
-            yield json.loads(l)
+    files = [n + ".jsonl.gz"]
+    if n == "games":
+        files = [f"games-{i:02d}.jsonl.gz" for i in range(12)]
+    for name in files:
+        with gzip.open(ROOT / "data" / name, "rt", encoding="utf8") as f:
+            for line in f:
+                yield json.loads(line)

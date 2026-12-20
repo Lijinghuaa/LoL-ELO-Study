@@ -6,3 +6,8 @@ results/
 __pycache__/
 .venv/
 .env*
+
+!data/
+!data/games-*.jsonl.gz
+!data/history.jsonl.gz
+!data/rank.jsonl.gz

@@ -43,7 +43,7 @@ if __name__ == "__main__":
     elif "--compare" in sys.argv:
         compare()
     else:
-        if not (ROOT / "data/games.jsonl.gz").exists():
+        if not (ROOT / "data/games-00.jsonl.gz").exists():
             raise SystemExit(
                 "Unpack the matching data bundle under data/. See README.md"
             )
